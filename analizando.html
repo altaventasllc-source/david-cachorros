@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Revisando el caso de tu cachorro — David Nieto Maceín</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Lora:ital@1&display=swap">
+<link rel="stylesheet" href="david.css">
+</head>
+<body>
+<script>window.DAVID_DEMO = true;</script>
+<!-- ===== INICIO CÓDIGO SYSTEME ===== -->
+<!-- ================== ZONA DE CAMBIOS ==================
+  Todo lo que tienes que cambiar (fotos, enlaces, vídeo, códigos, WhatsApp…) está aquí.
+  Cambia solo lo que va entre comillas "…" o entre las líneas <template>. -->
+<script>
+window.DAVID = {
+  // ---------- TIEMPOS
+  SEGUNDOS: 5,                       // lo que tarda en "revisar" (y en aparecer el botón)
+  SEGUNDOS_ANTES_DE_REDIRIGIR: 1.5,  // lo que se ve "¡Listo!" antes de saltar solo a la página 5
+
+  // ---------- ENLACES
+  // A dónde redirige al terminar (y el botón "Accede al siguiente paso") → página 5 · Agenda
+  URL_SIGUIENTE: "agenda.html"
+};
+</script>
+
+<!-- ================ FIN ZONA DE CAMBIOS ================ -->
+
+<div class="dn dn-pagina">
+  <main class="analizando fondo-verde">
+    <div style="width:100%;max-width:34rem">
+
+      <div id="revisando">
+        <img src="img/logo-dn.png" alt="David Nieto Maceín" style="width:72px;margin:0 auto 2rem">
+        <!-- TEXTO -->
+        <p style="font-size:1.12rem;max-width:30rem;margin:0 auto">Estamos revisando el caso de tu cachorro… Si encaja, en unos segundos vas a poder acceder al último paso: <strong>agendar tu llamada de orientación.</strong></p>
+
+        <!-- Círculo que se va llenando -->
+        <div class="vaso" aria-hidden="true">
+          <div class="vaso__agua" id="agua"><svg viewBox="0 0 200 14" preserveAspectRatio="none"><path fill="currentColor" d="M0 7 Q12.5 0 25 7 T50 7 T75 7 T100 7 T125 7 T150 7 T175 7 T200 7 V14 H0z"/></svg></div>
+          <span class="vaso__num" id="num">5</span>
+        </div>
+
+        <ul class="checks" id="checks">
+          <li><span class="bolita"></span>Leyendo lo que más te ocupa con tu cachorro</li>
+          <li><span class="bolita"></span>Mirando su edad y lo que ya has probado</li>
+          <li><span class="bolita"></span>Valorando por dónde convendría empezar</li>
+          <li><span class="bolita"></span>Comprobando si el caso de tu cachorro encaja</li>
+        </ul>
+      </div>
+
+      <div class="resultado" id="resultado">
+        <div class="vaso" aria-hidden="true"><div class="vaso__agua" style="height:100%;transition:none"><svg viewBox="0 0 200 14" preserveAspectRatio="none"><path fill="currentColor" d="M0 7 Q12.5 0 25 7 T50 7 T75 7 T100 7 T125 7 T150 7 T175 7 T200 7 V14 H0z"/></svg></div><span class="vaso__num">✓</span></div>
+        <h1 style="font-size:clamp(2.4rem,7vw,3.6rem);margin-bottom:.75rem"><em>¡Listo!</em></h1>
+        <p style="opacity:.85;margin:0 auto 1.5rem">El caso de tu cachorro se ha revisado correctamente.</p>
+        <!-- BOTÓN (respaldo por si no salta la redirección) -->
+        <a class="btn btn--claro" data-cfg-href="URL_SIGUIENTE" href="agenda.html">Accede al siguiente paso »</a>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script src="david.js"></script>
+<script>
+(function () {
+  var C = window.DAVID || {};
+  var TOTAL = Number(C.SEGUNDOS) || 5;
+  var ESPERA = window.DAVID_DEMO ? 2.5 : (Number(C.SEGUNDOS_ANTES_DE_REDIRIGIR) || 0);
+  var destino = C.URL_SIGUIENTE || 'agenda.html';
+  var items = Array.prototype.slice.call(document.querySelectorAll('#checks li'));
+  var num = document.getElementById('num'), agua = document.getElementById('agua');
+  var t = 0;
+  num.textContent = TOTAL;
+  items[0].classList.add('cargando');
+  requestAnimationFrame(function () { agua.style.height = (100 / TOTAL) + '%'; });
+  var reloj = setInterval(function () {
+    t++;
+    num.textContent = Math.max(TOTAL - t, 0);
+    agua.style.height = Math.min(100, (100 * (t + 1)) / TOTAL) + '%';
+    var i = Math.min(Math.floor(t * items.length / TOTAL) - 1, items.length - 1);
+    items.forEach(function (li, k) { if (k <= i) { li.classList.remove('cargando'); li.classList.add('ok'); } });
+    if (items[i + 1]) items[i + 1].classList.add('cargando');
+    if (t >= TOTAL) {
+      clearInterval(reloj);
+      items.forEach(function (li) { li.classList.remove('cargando'); li.classList.add('ok'); });
+      setTimeout(function () {
+        document.getElementById('revisando').style.display = 'none';
+        document.getElementById('resultado').classList.add('visible');
+        setTimeout(function () { location.href = destino; }, ESPERA * 1000);
+      }, 400);
+    }
+  }, 1000);
+})();
+</script>
+<!-- ===== FIN CÓDIGO SYSTEME ===== -->
+
+<nav class="nav-preview" aria-label="Previsualización">
+  <a href="index.html">1 <span>Registro</span></a><a href="video.html">2 <span>Vídeo</span></a><a href="formulario.html">3 <span>Formulario</span></a><a class="actual" href="analizando.html">4 <span>Analizando</span></a><a href="agenda.html">5 <span>Agenda</span></a><a href="confirmacion.html">6 <span>WhatsApp</span></a>
+</nav>
+</body>
+</html>

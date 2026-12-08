@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>¡Enhorabuena! Agenda tu llamada de orientación — David Nieto Maceín</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Lora:ital@1&display=swap">
+<link rel="stylesheet" href="david.css">
+</head>
+<body>
+<script>window.DAVID_DEMO = true;</script>
+<!-- ===== INICIO CÓDIGO SYSTEME ===== -->
+<!-- ================== ZONA DE CAMBIOS ==================
+  Todo lo que tienes que cambiar (fotos, enlaces, vídeo, códigos, WhatsApp…) está aquí.
+  Cambia solo lo que va entre comillas "…" o entre las líneas <template>. -->
+<script>
+window.DAVID = {
+  // ---------- CALENDARIO (página de Systeme que solo tiene el calendario)
+  // Se muestra dentro de la tarjeta, con los colores y letras del embudo.
+  // IMPORTANTE: esa página y esta tienen que estar en el mismo dominio de Systeme
+  // para poder pintarla y para que, al reservar, la página 6 se abra a pantalla completa.
+  // La redirección a la página 6 se configura en Systeme, en el evento del calendario.
+  CALENDARIO_URL: ""   // ← pega aquí la URL de la página de Systeme con el calendario (vacío = se ve la maqueta),
+
+  // ---------- Páginas legales (ahora, las de dnmacein.com)
+  URL_AVISO_LEGAL: "https://dnmacein.com/aviso/",
+  URL_PRIVACIDAD:  "https://dnmacein.com/politica-de-privacidad/",
+  URL_COOKIES:     "https://dnmacein.com/politica-de-cookies/"
+};
+</script>
+
+<!-- ================ FIN ZONA DE CAMBIOS ================ -->
+
+<div class="dn dn-pagina">
+
+  <div class="banner"><span class="banner__texto">✓ <strong>El caso de tu cachorro encaja</strong> · Elige tu hueco</span></div>
+
+  <main class="fondo-agua">
+    <section class="contenedor centro" style="padding-top:2.75rem;padding-bottom:4.5rem">
+      <!-- TÍTULO -->
+      <h1 class="entrar" style="font-size:clamp(2.2rem,5.6vw,3.8rem);margin-bottom:1.1rem"><span data-nombre="¡Enhorabuena, {nombre}!">¡Enhorabuena!</span><br><em>El caso de tu cachorro encaja.</em></h1>
+
+      <!-- TEXTO -->
+      <p class="estrecho entrar-2" style="max-width:40rem;font-size:clamp(1.02rem,1.7vw,1.15rem)">Tu llamada de orientación es <strong>directamente con David Nieto Maceín</strong>, profesor universitario de etología e instructor canino con 35 años de experiencia profesional. Vas a salir sabiendo <strong>por dónde empezar con tu cachorro.</strong></p>
+
+      <!-- CTA -->
+      <p class="cita entrar-3" style="font-size:clamp(1.4rem,2.8vw,1.85rem);line-height:1.3;color:var(--verde-noche);max-width:34rem;margin:1.5rem auto 0">Elige ahora tu hueco y descubre <span style="font-family:var(--f-titular);font-style:normal;font-weight:800;color:var(--verde)">por dónde empezar</span> con tu cachorro.</p>
+
+
+      <svg class="flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l6 6 6-6M6 12l6 6 6-6"/></svg>
+
+      <!-- CALENDARIO -->
+      <div class="incrustar" style="max-width:64rem">
+        <div id="calendario">
+          <!-- Maqueta: solo se ve si CALENDARIO_URL está vacío. Si no, aquí se carga el calendario de Systeme -->
+          <div class="cal">
+            <div>
+              <div class="cal__mes"><span>‹</span><span>Diciembre 2026</span><span>›</span></div>
+              <div class="cal__dias">
+                <b>L</b><b>M</b><b>X</b><b>J</b><b>V</b><b>S</b><b>D</b>
+                <span></span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span>
+                <span>7</span><span class="libre">8</span><span class="libre sel">9</span><span>10</span><span class="libre">11</span><span>12</span><span>13</span>
+                <span class="libre">14</span><span class="libre">15</span><span>16</span><span class="libre">17</span><span class="libre">18</span><span>19</span><span>20</span>
+                <span>21</span><span class="libre">22</span><span class="libre">23</span><span>24</span><span>25</span><span>26</span><span>27</span>
+                <span>28</span><span>29</span><span>30</span><span>31</span>
+              </div>
+            </div>
+            <div>
+              <p style="font-family:var(--f-titular);font-weight:700;font-size:1.15rem;color:var(--tinta);margin-bottom:.15rem">Miércoles, 9 de diciembre</p>
+              <p style="font-size:.8rem;color:var(--texto-suave);margin-bottom:1rem">Llamada de orientación · Hora de España</p>
+              <div class="cal__horas">
+                <button type="button">10:00</button><button type="button" class="sel">10:30</button><button type="button">12:15</button><button type="button">17:00</button><button type="button">18:30</button>
+              </div>
+              <a class="btn btn--ancho" href="confirmacion.html" style="margin-top:1rem">Agendar mi llamada</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Frase guía del embudo -->
+      <div class="bandera">
+        <img src="img/logo-dn.png" alt="">
+        <blockquote>“Un buen comienzo <em>dura toda la vida.</em>”</blockquote>
+        <span class="firma">David Nieto Maceín · Etólogo e instructor canino</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <img src="img/logo-dn.png" alt="David Nieto Maceín">
+    <p>© David Nieto Maceín · Academia de comportamiento animal · <a data-cfg-href="URL_AVISO_LEGAL" href="#" target="_blank" rel="noopener">Aviso legal</a> · <a data-cfg-href="URL_PRIVACIDAD" href="#" target="_blank" rel="noopener">Privacidad</a> · <a data-cfg-href="URL_COOKIES" href="#" target="_blank" rel="noopener">Cookies</a></p>
+  </footer>
+</div>
+
+<script src="david.js"></script>
+<script>
+(function () {
+  function elegir(sel, grupo) {
+    Array.prototype.slice.call(document.querySelectorAll(sel)).forEach(function (el) {
+      el.addEventListener('click', function () {
+        Array.prototype.slice.call(document.querySelectorAll(grupo)).forEach(function (x) { x.classList.remove('sel'); });
+        el.classList.add('sel');
+      });
+    });
+  }
+  elegir('.cal__dias .libre', '.cal__dias .sel');
+  elegir('.cal__horas button', '.cal__horas .sel');
+})();
+</script>
+<script>
+/* Calendario de Systeme dentro de la tarjeta, con los colores y letras del embudo */
+(function () {
+  var C = window.DAVID || {}, caja = document.getElementById('calendario');
+  if (!C.CALENDARIO_URL || !caja) return;
+
+  var marco = document.createElement('iframe');
+  marco.className = 'cal-marco';
+  marco.title = 'Calendario para agendar tu llamada de orientación';
+  marco.setAttribute('scrolling', 'no');
+  marco.src = C.CALENDARIO_URL;
+  caja.innerHTML = '';
+  caja.appendChild(marco);
+  caja.parentNode.classList.add('incrustar--calendario');
+
+  // Colores de Systeme → colores del embudo (azul → naranja de David, azul marino → negro)
+  var MAPA = { '0,160,255': '236,91,37', '0,0,255': '236,91,37', '20,45,99': '29,26,24' };
+  var PROPS = ['background-color', 'color', 'border-top-color', 'border-right-color', 'border-bottom-color', 'border-left-color', 'fill', 'stroke'];
+  function tono(v) {
+    var m = v && v.match(/rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?\)/);
+    if (!m) return null;
+    var nuevo = MAPA[m[1] + ',' + m[2] + ',' + m[3]];
+    if (!nuevo) return null;
+    return m[4] !== undefined ? 'rgba(' + nuevo + ',' + m[4] + ')' : 'rgb(' + nuevo + ')';
+  }
+  function pintar(doc, w) {
+    var todos = doc.querySelectorAll('body *');
+    for (var i = 0; i < todos.length; i++) {
+      var el = todos[i];
+      if (el.__agua) { el.__agua.forEach(function (p) { el.style.removeProperty(p); }); }   // quita lo pintado antes
+      var s = w.getComputedStyle(el), hechos = [];
+      if (s.maxWidth === '800px') el.style.setProperty('max-width', '100%', 'important');   // Systeme limita el calendario a 800 px: que ocupe toda la tarjeta
+      PROPS.forEach(function (p) { var n = tono(s.getPropertyValue(p)); if (n) { el.style.setProperty(p, n, 'important'); hechos.push(p); } });
+      el.__agua = hechos.length ? hechos : null;
+    }
+  }
+  function alto(doc, w) {
+    var max = 0, todos = doc.querySelectorAll('#app *, body > *');
+    for (var i = 0; i < todos.length; i++) {
+      var el = todos[i];
+      var visible = /^(BUTTON|INPUT|TEXTAREA|SELECT|IMG|svg|LABEL)$/.test(el.tagName) || (!el.children.length && el.textContent.trim());
+      if (visible) { var r = el.getBoundingClientRect(); if (r.height > 0) max = Math.max(max, r.bottom); }
+    }
+    return Math.ceil(max + w.scrollY + 40);
+  }
+
+  // Datos que la persona puso en el formulario (página 3), guardados en su navegador: se precargan en el paso 2 de la reserva
+  var DATOS = null;
+  try {
+    var d = JSON.parse(localStorage.getItem('david.datos') || 'null');
+    if (d && Date.now() - (d.t || 0) < 30 * 24 * 3600 * 1000) DATOS = d;   // sirven durante 30 días
+  } catch (x) {}
+  function escribir(w, el, texto) {
+    var proto = el.tagName === 'TEXTAREA' ? w.HTMLTextAreaElement.prototype : w.HTMLInputElement.prototype;
+    var poner = Object.getOwnPropertyDescriptor(proto, 'value').set;
+    poner.call(el, texto);
+    el.dispatchEvent(new w.Event('input', { bubbles: true }));
+    el.dispatchEvent(new w.Event('change', { bubbles: true }));
+  }
+  function preparado(el) { return !!el && Object.keys(el).some(function (k) { return k.indexOf('__react') === 0; }); }
+  function rellenarDatos(doc, w) {
+    if (!DATOS) return;
+    [['input[name=first_name]', DATOS.nombre], ['input[name=email]', DATOS.email], ['input[type=tel]', DATOS.tel]].forEach(function (par) {
+      var el = doc.querySelector(par[0]);
+      // Solo si está vacío, listo y no lo hemos rellenado ya (nunca pisa lo que escriba la persona)
+      if (el && par[1] && !el.value && !el.__aguaRelleno && preparado(el)) { el.__aguaRelleno = true; escribir(w, el, par[1]); }
+    });
+  }
+
+  var original = null;
+  marco.addEventListener('load', function () {
+    var w, doc, url;
+    try { w = marco.contentWindow; doc = w.document; url = w.location.href; }
+    catch (e) { marco.classList.add('cal-marco--fijo'); return; }   // otro dominio: se ve tal cual, con alto fijo
+
+    // Tras reservar, Systeme lleva a la página 6: se abre a pantalla completa, no dentro del marco
+    var base = url.split('#')[0].split('?')[0];
+    if (original === null) original = base;
+    else if (base !== original) { marco.style.visibility = 'hidden'; window.top.location.href = url; return; }
+
+    var fuentes = doc.createElement('link');
+    fuentes.rel = 'stylesheet';
+    fuentes.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap';
+    doc.head.appendChild(fuentes);
+    var estilo = doc.createElement('style');
+    estilo.textContent = 'html,body{margin:0!important;padding:0!important;background:transparent!important;overflow:hidden!important}' +
+      'body,body *{font-family:"Inter",Arial,sans-serif!important}' +
+      '#app,#app>*,#app>*>*{min-height:0!important}' +
+      '#app section{padding-left:0!important;padding-right:0!important}';   // sin márgenes laterales de Systeme
+    doc.head.appendChild(estilo);
+
+    var pendiente = false;
+    function repasar() {
+      if (pendiente) return;
+      pendiente = true;
+      w.requestAnimationFrame(function () { pendiente = false; rellenarDatos(doc, w); pintar(doc, w); marco.style.height = alto(doc, w) + 'px'; });
+    }
+    repasar();
+    // Systeme termina de aplicar sus colores unos segundos después: se repinta durante los primeros 8 s…
+    var veces = 0, reloj = setInterval(function () { repasar(); if (++veces >= 16) clearInterval(reloj); }, 500);
+    // …y cada vez que cambia algo (día, hora, paso 2) o la persona hace clic
+    new w.MutationObserver(repasar).observe(doc.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
+    doc.addEventListener('click', function () { repasar(); setTimeout(repasar, 300); setTimeout(repasar, 900); }, true);
+    w.addEventListener('resize', repasar);
+    w.addEventListener('pagehide', function () { marco.style.visibility = 'hidden'; });
+  });
+})();
+</script>
+<!-- ===== FIN CÓDIGO SYSTEME ===== -->
+
+<nav class="nav-preview" aria-label="Previsualización">
+  <a href="index.html">1 <span>Registro</span></a><a href="video.html">2 <span>Vídeo</span></a><a href="formulario.html">3 <span>Formulario</span></a><a href="analizando.html">4 <span>Analizando</span></a><a class="actual" href="agenda.html">5 <span>Agenda</span></a><a href="confirmacion.html">6 <span>WhatsApp</span></a>
+</nav>
+</body>
+</html>

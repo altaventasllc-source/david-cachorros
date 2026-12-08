@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dale al PLAY — David Nieto Maceín</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Lora:ital@1&display=swap">
+<link rel="stylesheet" href="david.css">
+</head>
+<body>
+<script>window.DAVID_DEMO = true;</script>
+<!-- ===== INICIO CÓDIGO SYSTEME ===== -->
+<!-- ================== ZONA DE CAMBIOS ==================
+  Todo lo que tienes que cambiar (fotos, enlaces, vídeo…) está aquí.
+  Cambia solo lo que va entre comillas "…". -->
+<script>
+window.DAVID = {
+  // ---------- VÍDEO (VSL): enlace del MP4 subido a Systeme
+  VIDEO_URL:   "PEGA-AQUI-EL-ENLACE-DEL-MP4-DE-LA-VSL",
+
+  // ---------- FOTOS (súbelas a Systeme desde la carpeta systeme/fotos-para-subir y pega aquí su enlace)
+
+  // 📷 PÁGINA 2 · MARCO DEL VÍDEO (portada que se ve antes de darle al play)
+  //    Archivo: P1-y-P2_marco-del-video.jpg  (la misma que en la página 1, mismo enlace)
+  FOTO_PORTADA_VIDEO: "img/david-con-perros.jpg",
+
+  // 📷 PÁGINA 2 · TARJETA NOTA FINAL (al final, la foto redonda junto al último botón)
+  //    Archivo: P2_tarjeta-nota-final.jpg  (David con los dos mastines)
+  FOTO_DAVID_PD: "img/david-mastines.jpg",
+
+  // ---------- RETRASO: segundos del vídeo a partir de los que aparece el botón y todo lo de abajo.
+  // Minuto 3 = 180. (También aparece si la persona lleva 180 s en la página.)
+  RETRASO_SEGUNDOS: 180,
+
+  // ---------- ENLACES
+  // Botones "Quiero mi llamada de orientación" → página 3 · Formulario
+  URL_SIGUIENTE: "formulario.html",
+  // Páginas legales (ahora, las de dnmacein.com)
+  URL_AVISO_LEGAL: "https://dnmacein.com/aviso/",
+  URL_PRIVACIDAD:  "https://dnmacein.com/politica-de-privacidad/",
+  URL_COOKIES:     "https://dnmacein.com/politica-de-cookies/"
+};
+</script>
+
+<!-- ================ FIN ZONA DE CAMBIOS ================ -->
+
+<div class="dn dn-pagina">
+
+  <!-- BANNER -->
+  <div class="banner banner--centrado"><span class="banner__texto">Dale al <strong>PLAY ▶</strong></span></div>
+
+  <main class="fondo-agua">
+    <section class="contenedor centro" style="padding-top:2.5rem;padding-bottom:4rem">
+      <img class="logo" src="img/logo-dn.png" alt="David Nieto Maceín" style="width:84px;margin-bottom:1.5rem">
+
+      <!-- TÍTULO -->
+      <h1 class="titulo-video entrar">Cómo educar a tu cachorro desde el principio y disfrutar de la <span class="mayus">CONVIVENCIA</span></h1>
+
+      <!-- SUBTÍTULO -->
+      <p class="ver-final entrar-2" style="margin-bottom:.6rem"><strong>Descubre la educación preventiva:</strong> lo que conviene aprender antes de empezar a educar a tu cachorro.</p>
+      <!-- VER HASTA EL FINAL -->
+      <p class="ver-final entrar-2">Si quieres descubrir cómo educar a tu cachorro para que llegue a ser un perro equilibrado y disfrutéis juntos, <strong>ve el vídeo hasta el final.</strong></p>
+
+      <!-- VÍDEO (horizontal, sin vídeos sugeridos al terminar) -->
+      <div class="reproductor entrar-3" id="reproductor">
+        <video id="vsl" data-foto-portada="Página 2 · Marco del vídeo|P1-y-P2_marco-del-video.jpg|FOTO_PORTADA_VIDEO" data-cfg-src="VIDEO_URL"
+               data-cfg-poster="FOTO_PORTADA_VIDEO" poster="img/david-con-perros.jpg"
+               controls playsinline preload="metadata" controlslist="nodownload noplaybackrate" disablepictureinpicture></video>
+        <button class="reproductor__play" id="vsl-play" type="button" aria-label="Reproducir el vídeo"><span class="play" aria-hidden="true"><i></i><i></i></span></button>
+      </div>
+
+      <!-- ⏱ A PARTIR DE AQUÍ, TODO APARECE CON RETARDO (minuto 3 del vídeo) -->
+      <div class="cta-retrasado" id="cta">
+
+        <!-- BOTÓN -->
+        <div style="margin-top:1rem">
+          <a class="btn" data-cfg-href="URL_SIGUIENTE" href="formulario.html" target="_blank" rel="noopener">Quiero mi llamada de orientación</a>
+        </div>
+
+        <div class="bloque-texto" style="margin-top:3.5rem">
+          <!-- PARA QUIÉN ES LA LLAMADA -->
+          <div class="item">
+            <span class="etiqueta">Para quién es la llamada</span>
+            <p>Esta llamada es para ti si tienes <strong>un cachorro de hasta seis meses</strong> y quieres hacer las cosas bien desde el principio, o si ya has probado consejos pero buscas una guía experta, o si quieres <strong>prevenir problemas de conducta antes de que aparezcan.</strong></p>
+          </div>
+          <!-- QUÉ TE LLEVAS -->
+          <div class="item">
+            <span class="etiqueta">Qué te llevas de la llamada</span>
+            <p>Tendrás una llamada directamente con David Nieto Maceín, y vas a tener la oportunidad de contar la situación de tu cachorro y <strong>salir sabiendo qué hacer y por dónde empezar</strong> con lo que más te preocupa.</p>
+          </div>
+          <!-- FRASE DEL FORMULARIO -->
+          <div class="item">
+            <span class="etiqueta">Cómo funciona</span>
+            <p>Rellena el formulario y, si vemos que el caso de tu cachorro encaja, podrás agendar tu llamada de orientación.</p>
+          </div>
+        </div>
+
+        <!-- FRASE PARA QUITAR DUDAS -->
+        <p class="destacado estrecho" style="max-width:42rem">Agendar esta llamada puede darte mucha más claridad sobre tu cachorro de la que imaginas.</p>
+
+        <!-- NOTA FINAL -->
+        <div class="tarjeta-pd">
+          <img data-cfg-src="FOTO_DAVID_PD" data-foto="Página 2 · Tarjeta nota final|P2_tarjeta-nota-final.jpg|FOTO_DAVID_PD" src="img/david-mastines.jpg" alt="David Nieto Maceín con dos perros mastines">
+          <div>
+            <span class="etiqueta">Nota final</span>
+            <p style="margin-top:.6rem">David Nieto Maceín lleva <strong>35 años</strong> educando perros de familias y resolviendo problemas de conducta, así como entrenando perros de asistencia. Es profesor universitario de etología y enseña etología y modificación de conducta en escuelas de formación profesional de adiestradores caninos desde hace más de 15 años.</p>
+            <p>Haz clic en el botón, rellena el formulario y empieza a disfrutar de tu cachorro con <strong style="color:var(--verde)">tranquilidad</strong>.</p>
+            <a class="btn" data-cfg-href="URL_SIGUIENTE" href="formulario.html" target="_blank" rel="noopener" style="margin-top:.5rem">Quiero mi llamada de orientación</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <img src="img/logo-dn.png" alt="David Nieto Maceín">
+    <p>© David Nieto Maceín · Academia de comportamiento animal · <a data-cfg-href="URL_AVISO_LEGAL" href="#" target="_blank" rel="noopener">Aviso legal</a> · <a data-cfg-href="URL_PRIVACIDAD" href="#" target="_blank" rel="noopener">Privacidad</a> · <a data-cfg-href="URL_COOKIES" href="#" target="_blank" rel="noopener">Cookies</a></p>
+  </footer>
+</div>
+
+<script src="david.js"></script>
+<script>
+(function () {
+  var C = window.DAVID || {};
+  var video = document.getElementById('vsl'), boton = document.getElementById('vsl-play'), cta = document.getElementById('cta');
+  var retraso = window.DAVID_DEMO ? 4 : (Number(C.RETRASO_SEGUNDOS) || 0);
+  function mostrar() { cta.classList.add('visible'); }
+  // Aparece al llegar al minuto indicado del vídeo…
+  video.addEventListener('timeupdate', function () { if (video.currentTime >= retraso) mostrar(); });
+  // …o, por si acaso, tras ese mismo tiempo en la página
+  setTimeout(mostrar, retraso * 1000);
+  // Botón de play grande encima del vídeo
+  boton.addEventListener('click', function () { video.play(); });
+  video.addEventListener('play', function () { boton.style.display = 'none'; });
+  // Los botones abren el formulario en una pestaña nueva: el vídeo se pausa para que no siga sonando detrás
+  Array.prototype.slice.call(document.querySelectorAll('a[data-cfg-href="URL_SIGUIENTE"]')).forEach(function (b) {
+    b.addEventListener('click', function () { if (!video.paused) video.pause(); });
+  });
+  // Al terminar, vuelve a la portada (sin vídeos sugeridos)
+  video.addEventListener('ended', function () { mostrar(); video.load(); boton.style.display = ''; });
+})();
+</script>
+<!-- ===== FIN CÓDIGO SYSTEME ===== -->
+
+<nav class="nav-preview" aria-label="Previsualización">
+  <a href="index.html">1 <span>Registro</span></a><a class="actual" href="video.html">2 <span>Vídeo</span></a><a href="formulario.html">3 <span>Formulario</span></a><a href="analizando.html">4 <span>Analizando</span></a><a href="agenda.html">5 <span>Agenda</span></a><a href="confirmacion.html">6 <span>WhatsApp</span></a>
+</nav>
+</body>
+</html>

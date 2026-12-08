@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cuéntame cómo es tu cachorro — David Nieto Maceín</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Lora:ital@1&display=swap">
+<link rel="stylesheet" href="david.css">
+</head>
+<body>
+<script>window.DAVID_DEMO = true;</script>
+<!-- ===== INICIO CÓDIGO SYSTEME ===== -->
+<!-- ================== ZONA DE CAMBIOS ==================
+  Todo lo que tienes que cambiar está aquí.
+  Cambia solo lo que va entre comillas "…". -->
+<script>
+window.DAVID = {
+  // ---------- FORMULARIO DE SYSTEME CON CAMPOS PERSONALIZADOS (guarda las respuestas y crea el contacto)
+  // La gente rellena NUESTRO formulario; al enviar, el código rellena por detrás este formulario de Systeme
+  // (oculto) con las respuestas y lo envía. Tiene que estar en el mismo dominio que esta página.
+  SYSTEME_FORMULARIO_URL: "PEGA-AQUI-LA-URL-DE-LA-PAGINA-DEL-FORMULARIO-DE-SYSTEME",
+
+  // Página 4 · Analizando. Systeme ya redirige ahí al enviar; esto es solo por si acaso.
+  URL_SIGUIENTE: "analizando.html",
+
+  // ---------- TELÉFONO
+  // País que sale marcado si no se puede detectar el de la persona (es = España).
+  // El país se detecta solo (lo que detecta Systeme por su conexión, o el idioma/zona horaria del dispositivo).
+  PAIS_POR_DEFECTO: "es",
+  // Países que salen arriba del todo en el desplegable, en este orden
+  PAISES_ARRIBA: ["es"],
+
+  // ---------- Páginas legales (ahora, las de dnmacein.com)
+  URL_AVISO_LEGAL: "https://dnmacein.com/aviso/",
+  URL_PRIVACIDAD:  "https://dnmacein.com/politica-de-privacidad/",
+  URL_COOKIES:     "https://dnmacein.com/politica-de-cookies/"
+};
+</script>
+<!-- ================ FIN ZONA DE CAMBIOS ================ -->
+
+<style>
+/* Teléfono con selector de país */
+.dn .enc__tel { display: flex; gap: .5rem; }
+.dn .enc__tel .enc__texto { flex: 1; min-width: 0; }
+.dn .enc__pais { position: relative; flex: none; display: flex; align-items: center; justify-content: center; min-width: 6.4rem; padding: 0 .85rem; border: 1px solid var(--borde); border-radius: var(--radio-sm); background: #fff; color: var(--tinta); font-weight: 700; white-space: nowrap; cursor: pointer; transition: border-color .2s, box-shadow .2s; }
+.dn .enc__pais:focus-within { border-color: var(--verde); box-shadow: 0 0 0 3px rgb(236 91 37 / .18); }
+.dn .enc__pais-ver { pointer-events: none; font-size: 1rem; }
+.dn .enc__pais-lista { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
+/* «Hola, X. Ya tenemos tu email» */
+.dn .enc__recordado { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; margin: 0 0 1.25rem; padding: .7rem 1rem; border-radius: var(--radio-sm); background: var(--verde-suave); color: var(--tinta); font-size: .9rem; }
+.dn .enc__recordado button { margin-left: auto; padding: 0; border: 0; background: none; color: var(--verde-hondo); font-weight: 700; text-decoration: underline; cursor: pointer; white-space: nowrap; }
+</style>
+
+<div class="dn dn-pagina">
+
+  <main class="fondo-agua">
+    <section class="contenedor centro" style="padding-top:2.5rem;padding-bottom:4.5rem">
+      <img class="logo" src="img/logo-dn.png" alt="David Nieto Maceín" style="width:84px;margin-bottom:2rem">
+
+      <span class="etiqueta etiqueta--pildora">Llamada de orientación</span>
+      <!-- TÍTULO -->
+      <h1 class="entrar" style="font-size:clamp(2.2rem,5.4vw,3.6rem);margin:1.1rem 0 1.25rem">Cuéntame cómo es <em>tu cachorro</em></h1>
+
+      <!-- INTRODUCCIÓN -->
+      <div class="estrecho entrar-2" style="max-width:38rem;color:var(--texto-suave);font-size:1.08rem">
+        <p>Cuéntame cómo es tu cachorro y valoraré tu caso. Si encaja, podrás agendar tu llamada de orientación con David Nieto Maceín.</p>
+        <p class="cita" style="font-size:1.6rem;color:var(--verde)">¡A por ello!</p>
+      </div>
+
+      <!-- FORMULARIO (diseño propio; por detrás rellena y envía el formulario de Systeme) -->
+      <div class="incrustar enc-tarjeta">
+        <form class="enc" id="encuesta" novalidate>
+          <div class="enc__cabecera">
+            <span class="enc__fase" id="enc-fase">Tus datos</span>
+            <span class="enc__contador" id="enc-contador"></span>
+          </div>
+          <div class="enc__barra" aria-hidden="true"><span id="enc-progreso"></span></div>
+
+          <div class="enc__pantallas" id="enc-pantallas"><!-- las tarjetas se crean desde el código de abajo --></div>
+
+          <p class="enc__error" id="enc-error" role="alert"></p>
+
+          <div class="enc__nav">
+            <button type="button" class="enc__atras" id="enc-atras">← Atrás</button>
+            <button type="button" class="btn enc__siguiente" id="enc-siguiente">Siguiente</button>
+          </div>
+        </form>
+
+        <!-- Mientras se envía -->
+        <div class="enc-enviando" id="enc-enviando" aria-live="polite">
+          <div class="enc-enviando__gota"></div>
+          <p><strong>Enviando tus respuestas…</strong><br>No cierres esta página.</p>
+        </div>
+      </div>
+
+      <div class="garantias">
+        <span>Te lleva un par de minutos</span>
+        <span>David lee tus respuestas</span>
+        <span>No te compromete a nada</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <img src="img/logo-dn.png" alt="David Nieto Maceín">
+    <p>© David Nieto Maceín · Academia de comportamiento animal · <a data-cfg-href="URL_AVISO_LEGAL" href="#" target="_blank" rel="noopener">Aviso legal</a> · <a data-cfg-href="URL_PRIVACIDAD" href="#" target="_blank" rel="noopener">Privacidad</a> · <a data-cfg-href="URL_COOKIES" href="#" target="_blank" rel="noopener">Cookies</a></p>
+  </footer>
+</div>
+
+<script src="david.js"></script>
+<script>
+/* =====================================================================
+   Formulario de David: diseño propio + envío a través del formulario de Systeme
+   (campos personalizados de texto libre)
+   ===================================================================== */
+(function () {
+  var C = window.DAVID || {};
+
+  // Tarjetas, en orden. "campo" = nombre del campo en el formulario de Systeme.
+  var PASOS = [
+    { id: 'nombre', tipo: 'dato', entrada: 'text', campo: 'first_name', obligatoria: true, autocompletar: 'given-name',
+      titulo: '¿Cómo te llamas?', marcador: 'Tu nombre' },
+    { id: 'email', tipo: 'dato', entrada: 'email', campo: 'email', obligatoria: true, autocompletar: 'email',
+      titulo: '¿Cuál es tu email?', marcador: 'tu@email.com' },
+
+    { id: 'atencion', tipo: 'texto', campo: 'que_es_lo_que_mas_te_ha_llamado_la_atencion_del_video', obligatoria: true,
+      titulo: '¿Qué es lo que más te ha llamado la atención del vídeo?' },
+    { id: 'situacion', tipo: 'una', otra: true, campo: 'cual_es_la_situacion_que_mas_te_ocupa_ahora_mismo_con_tu_cachorro', obligatoria: true,
+      titulo: '¿Cuál es la situación que más te ocupa ahora mismo con tu cachorro?', ayuda: 'Elige una.',
+      opciones: ['Acaba de llegar y quiero empezar bien', 'Muerde mucho y no sé cómo reaccionar', 'Se hace pis en casa', 'Le cuesta quedarse solo', 'Ladra o llora con frecuencia', 'Se pone tenso con otros perros o con personas'] },
+    { id: 'edad', tipo: 'una', campo: 'que_edad_tiene_tu_cachorro', obligatoria: true,
+      titulo: '¿Qué edad tiene tu cachorro?',
+      opciones: ['Menos de 2 meses', 'Entre 2 y 4 meses', 'Entre 4 y 6 meses', 'Más de 6 meses', 'Todavía no lo tengo'] },
+    { id: 'probado', tipo: 'varias', otra: true, campo: 'que_has_probado_hasta_ahora', obligatoria: true,
+      titulo: '¿Qué has probado hasta ahora?', ayuda: 'Puedes marcar varias.',
+      opciones: ['Vídeos o artículos de internet', 'Consejos de otras personas', 'Libros o cursos', 'Un educador o adiestrador', 'Todavía nada'] },
+    { id: 'prioridad', tipo: 'escala', campo: 'del_1_al_10_que_prioridad_tiene_para_ti_hacer_las_cosas_bien_con_tu_cachorro', obligatoria: true,
+      titulo: 'Del 1 al 10, ¿qué prioridad tiene para ti hacer las cosas bien con tu cachorro ahora mismo?' },
+    { id: 'invertir', tipo: 'una', campo: 'podras_invertir_en_la_educacion_de_tu_cachorro_este_ano_si_tu_caso_encaja', obligatoria: true,
+      titulo: '¿Podrás invertir en la educación de tu cachorro este año si tu caso encaja contigo?',
+      opciones: ['Sí', 'No'] },
+
+    { id: 'tel', tipo: 'telefono', entrada: 'tel', campo: '__telefono', obligatoria: true, autocompletar: 'tel-national',
+      titulo: 'Tu WhatsApp', marcador: '600 000 000', ayuda: 'Para poder confirmarte la llamada de orientación.' }
+  ];
+  var DATOS = 2;                 // las 2 primeras tarjetas son nombre y email
+  var SIN_RESPUESTA = '—';       // lo que llega a Systeme si se salta una pregunta opcional
+
+  var form = document.getElementById('encuesta');
+  var zona = document.getElementById('enc-pantallas');
+  var btnSig = document.getElementById('enc-siguiente'), btnAtras = document.getElementById('enc-atras');
+  var barra = document.getElementById('enc-progreso'), contador = document.getElementById('enc-contador'), fase = document.getElementById('enc-fase');
+  var error = document.getElementById('enc-error');
+  var respuestas = {};
+  var actual = 0, ultima = PASOS.length - 1;
+
+  function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+
+  // ---------- Construir las tarjetas
+  PASOS.forEach(function (p, i) {
+    var h = '<div class="enc__pantalla" data-i="' + i + '">';
+    if (i === DATOS) h += '<div class="enc__recordado" id="enc-recordado" hidden></div>';
+    if (i >= DATOS && p.tipo !== 'telefono') h += '<p class="enc__num">Pregunta ' + (i - DATOS + 1) + (p.obligatoria ? '' : ' <span>· opcional</span>') + '</p>';
+    h += '<h2 class="enc__titulo" id="t-' + p.id + '">' + esc(p.titulo) + '</h2>';
+    if (p.ayuda) h += '<p class="enc__ayuda">' + esc(p.ayuda) + '</p>';
+    if (p.tipo === 'telefono') {
+      h += '<div class="enc__tel">' +
+             '<label class="enc__pais"><span class="enc__pais-ver" aria-hidden="true"></span>' +
+             '<select class="enc__pais-lista" aria-label="País del teléfono"></select></label>' +
+             '<input class="enc__texto" type="tel" inputmode="tel" autocomplete="' + p.autocompletar + '" aria-labelledby="t-' + p.id + '" placeholder="' + esc(p.marcador) + '">' +
+           '</div>';
+    } else if (p.tipo === 'dato') {
+      h += '<input class="enc__texto" type="' + p.entrada + '" autocomplete="' + p.autocompletar + '" aria-labelledby="t-' + p.id + '" placeholder="' + esc(p.marcador) + '"' + (p.entrada === 'tel' ? ' inputmode="tel"' : '') + '>';
+    } else if (p.tipo === 'texto') {
+      h += '<textarea class="enc__texto" rows="3" aria-labelledby="t-' + p.id + '" placeholder="Escribe aquí tu respuesta…"></textarea>';
+    } else if (p.tipo === 'escala') {
+      h += '<div class="enc__escala" role="group" aria-labelledby="t-' + p.id + '">';
+      for (var n = 1; n <= 10; n++) h += '<button type="button" class="enc__nota" data-valor="' + n + '">' + n + '</button>';
+      h += '</div><div class="enc__escala-ley"><span>Poca</span><span>Total</span></div>';
+    } else {
+      h += '<div class="enc__opciones' + (p.opciones.length === 2 ? ' enc__opciones--dos' : '') + '" role="group" aria-labelledby="t-' + p.id + '">';
+      p.opciones.forEach(function (o) { h += '<button type="button" class="enc__opcion" data-valor="' + esc(o) + '"><i></i><span>' + esc(o) + '</span></button>'; });
+      if (p.otra) h += '<button type="button" class="enc__opcion" data-valor="__otra"><i></i><span>Otra</span></button>';
+      h += '</div>';
+      if (p.otra) h += '<input type="text" class="enc__otra" placeholder="Cuéntanos cuál…" aria-label="Otra respuesta">';
+    }
+    // En la última tarjeta, la aceptación de la privacidad (justo antes de «Enviar»)
+    // En la última tarjeta, aviso de privacidad (sin casilla: se envía directamente)
+    if (i === ultima) h += '<p class="legal" style="margin-top:1.4rem;text-align:left">Al enviar aceptas la <a href="' + esc(C.URL_PRIVACIDAD || '#') + '" target="_blank" rel="noopener">política de privacidad</a>.</p>';
+    h += '</div>';
+    zona.insertAdjacentHTML('beforeend', h);
+  });
+
+  var pantallas = Array.prototype.slice.call(zona.querySelectorAll('.enc__pantalla'));
+
+  // ---------- Países del teléfono (misma lista y prefijos que el selector de Systeme)
+  var PAISES = 'af93,al355,de49,ad376,ao244,ag1268,sa966,dz213,ar54,am374,aw297,au61,at43,az994,bs1242,bd880,bb1246,bh973,be32,bz501,bj229,by375,bo591,ba387,bw267,br55,bn673,bg359,bf226,bi257,bt975,cv238,kh855,cm237,ca1,bq599,qa974,td235,cz420,cl56,cn86,cy357,va39,co57,km269,cg242,kp850,kr82,cr506,ci225,hr385,cu53,cw599,dk45,dm1767,ec593,eg20,sv503,ae971,er291,sk421,si386,es34,us1,ee372,sz268,et251,ph63,fi358,fj679,fr33,ga241,gm220,ge995,gh233,gi350,gd1473,gr30,gp590,gu1671,gt502,gf594,gn224,gq240,gw245,gy592,ht509,hn504,hk852,hu36,in91,id62,iq964,ir98,ie353,is354,fo298,mh692,sb677,il972,it39,jm1876,jp81,jo962,kz7,ke254,kg996,ki686,xk383,kw965,la856,ls266,lv371,lb961,lr231,ly218,li423,lt370,lu352,mo853,mk389,mg261,my60,mw265,mv960,ml223,mt356,ma212,mq596,mu230,mr222,mx52,fm691,md373,mc377,mn976,me382,mz258,mm95,na264,nr674,np977,ni505,ne227,ng234,no47,nc687,nz64,om968,nl31,pk92,pw680,ps970,pa507,pg675,py595,pe51,pf689,pl48,pt351,pr1,gb44,cf236,cd243,do1,re262,rw250,ro40,ru7,ws685,kn1869,sm378,pm508,vc1784,lc1758,st239,sn221,rs381,sc248,sl232,sg65,sy963,so252,lk94,za27,sd249,ss211,se46,ch41,sr597,th66,tw886,tz255,tj992,io246,tl670,tg228,to676,tt1868,tn216,tm993,tr90,tv688,ua380,ug256,uy598,uz998,vu678,ve58,vn84,ye967,dj253,zm260,zw263'.split(',').map(function (x) {
+    var m = x.match(/^([a-z]{2})(\d+)$/); return { cod: m[1], prefijo: m[2] };
+  });
+  var nombres = null;
+  try { nombres = new Intl.DisplayNames(['es'], { type: 'region' }); } catch (x) {}
+  function nombrePais(cod) { try { return (nombres && nombres.of(cod.toUpperCase())) || cod.toUpperCase(); } catch (x) { return cod.toUpperCase(); } }
+  function bandera(cod) { return cod.toUpperCase().replace(/./g, function (l) { return String.fromCodePoint(127397 + l.charCodeAt(0)); }); }
+  PAISES.forEach(function (p) { p.nombre = nombrePais(p.cod); });
+  var porCodigo = {}; PAISES.forEach(function (p) { porCodigo[p.cod] = p; });
+
+  var selPais = zona.querySelector('.enc__pais-lista'), verPais = zona.querySelector('.enc__pais-ver');
+  var arriba = (C.PAISES_ARRIBA || ['es']).filter(function (c) { return porCodigo[c]; });
+  var resto = PAISES.filter(function (p) { return arriba.indexOf(p.cod) === -1; })
+    .sort(function (a, b) { return a.nombre.localeCompare(b.nombre, 'es'); });
+  function opcion(p) { return '<option value="' + p.cod + '">' + bandera(p.cod) + ' ' + esc(p.nombre) + ' (+' + p.prefijo + ')</option>'; }
+  selPais.innerHTML = arriba.map(function (c) { return opcion(porCodigo[c]); }).join('') +
+    '<option disabled>──────────</option>' + resto.map(opcion).join('');
+  function pintarPais() { var p = porCodigo[selPais.value]; if (p) verPais.textContent = bandera(p.cod) + ' +' + p.prefijo + ' ▾'; }
+  var paisTocado = false;
+  selPais.addEventListener('change', function () { paisTocado = true; pintarPais(); });
+  function ponerPais(cod) { if (!paisTocado && cod && porCodigo[cod]) { selPais.value = cod; pintarPais(); } }
+
+  // País por el dispositivo (zona horaria e idioma), mientras llega el que detecta Systeme
+  var ZONAS = {
+    'Europe/Madrid': 'es', 'Atlantic/Canary': 'es', 'Africa/Ceuta': 'es', 'Europe/Lisbon': 'pt', 'Atlantic/Madeira': 'pt', 'Atlantic/Azores': 'pt',
+    'Europe/London': 'gb', 'Europe/Dublin': 'ie', 'Europe/Paris': 'fr', 'Europe/Berlin': 'de', 'Europe/Rome': 'it', 'Europe/Brussels': 'be',
+    'Europe/Amsterdam': 'nl', 'Europe/Zurich': 'ch', 'Europe/Vienna': 'at', 'Europe/Andorra': 'ad', 'Europe/Monaco': 'mc', 'Europe/Luxembourg': 'lu',
+    'America/Mexico_City': 'mx', 'America/Monterrey': 'mx', 'America/Cancun': 'mx', 'America/Tijuana': 'mx', 'America/Merida': 'mx', 'America/Chihuahua': 'mx', 'America/Hermosillo': 'mx', 'America/Mazatlan': 'mx',
+    'America/Bogota': 'co', 'America/Lima': 'pe', 'America/Santiago': 'cl', 'America/Buenos_Aires': 'ar', 'America/Caracas': 've', 'America/Montevideo': 'uy',
+    'America/Asuncion': 'py', 'America/La_Paz': 'bo', 'America/Guayaquil': 'ec', 'America/Panama': 'pa', 'America/Costa_Rica': 'cr', 'America/Guatemala': 'gt',
+    'America/El_Salvador': 'sv', 'America/Tegucigalpa': 'hn', 'America/Managua': 'ni', 'America/Havana': 'cu', 'America/Santo_Domingo': 'do', 'America/Puerto_Rico': 'pr',
+    'America/New_York': 'us', 'America/Chicago': 'us', 'America/Denver': 'us', 'America/Los_Angeles': 'us', 'America/Phoenix': 'us', 'America/Toronto': 'ca',
+    'America/Vancouver': 'ca', 'America/Sao_Paulo': 'br', 'Indian/Mauritius': 'mu'
+  };
+  function paisDispositivo() {
+    try {
+      var zona = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      if (ZONAS[zona]) return ZONAS[zona];
+      if (zona.indexOf('America/Argentina/') === 0) return 'ar';
+    } catch (x) {}
+    var idiomas = navigator.languages || [navigator.language || ''];
+    for (var i = 0; i < idiomas.length; i++) {
+      var m = String(idiomas[i]).match(/-([A-Za-z]{2})$/);
+      if (m && porCodigo[m[1].toLowerCase()]) return m[1].toLowerCase();
+    }
+    return null;
+  }
+  selPais.value = C.PAIS_POR_DEFECTO && porCodigo[C.PAIS_POR_DEFECTO] ? C.PAIS_POR_DEFECTO : 'es';
+  ponerPais(paisDispositivo());
+  pintarPais();
+
+  // Número completo con prefijo internacional (si lo escriben con + o 00, se respeta lo que pongan)
+  function telefonoCompleto(pant) {
+    var v = pant.querySelector('input[type=tel]').value.trim();
+    if (!v) return '';
+    if (v.charAt(0) === '+') return v;
+    if (/^00/.test(v)) return '+' + v.replace(/^00/, '');
+    var p = porCodigo[selPais.value] || porCodigo.es;
+    return '+' + p.prefijo + ' ' + v.replace(/^0+/, '');
+  }
+
+  // ---------- Respuestas
+  function valor(p) {
+    var pant = pantallas[PASOS.indexOf(p)];
+    if (p.tipo === 'telefono') return telefonoCompleto(pant);
+    if (p.tipo === 'dato' || p.tipo === 'texto') return pant.querySelector('input.enc__texto, textarea').value.trim();
+    var elegidas = Array.prototype.slice.call(pant.querySelectorAll('.sel')).map(function (b) { return b.getAttribute('data-valor'); });
+    var otra = pant.querySelector('.enc__otra');
+    elegidas = elegidas.map(function (v) { return v === '__otra' ? ('Otra: ' + (otra && otra.value.trim() ? otra.value.trim() : '(sin especificar)')) : v; });
+    return elegidas.join(', ');
+  }
+  function valido(p, v) {
+    if (p.obligatoria && !v) return p.tipo === 'dato' ? 'Este dato es necesario para continuar.' : 'Esta pregunta es necesaria para continuar.';
+    if (p.entrada === 'email' && v && !/^\S+@\S+\.\S+$/.test(v)) return 'Revisa tu email, parece que falta algo.';
+    if (p.tipo === 'telefono' && v) {
+      var solo = pantallas[PASOS.indexOf(p)].querySelector('input[type=tel]').value.replace(/\D/g, '');
+      if (solo.length < 6) return 'Revisa tu número de WhatsApp.';
+    }
+    return '';
+  }
+  zona.addEventListener('click', function (e) {
+    var b = e.target.closest('.enc__opcion, .enc__nota');
+    if (!b) return;
+    var pant = b.closest('.enc__pantalla'), i = +pant.getAttribute('data-i'), p = PASOS[i];
+    if (p.tipo === 'varias') { b.classList.toggle('sel'); }
+    else { Array.prototype.slice.call(pant.querySelectorAll('.sel')).forEach(function (x) { x.classList.remove('sel'); }); b.classList.add('sel'); }
+    var otra = pant.querySelector('.enc__otra');
+    var conOtra = !!pant.querySelector('[data-valor="__otra"].sel');
+    if (otra) { otra.classList.toggle('visible', conOtra); if (conOtra) otra.focus(); }
+    error.textContent = '';
+    // Elección única: pasa sola a la siguiente tarjeta (salvo "Otra", que hay que escribir, y la última, que se envía con su botón)
+    if ((p.tipo === 'una' || p.tipo === 'escala') && !conOtra && i < ultima) setTimeout(siguiente, 320);
+  });
+  zona.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && !e.shiftKey && e.target.matches('textarea, input[type=text], input[type=email], input[type=tel]')) { e.preventDefault(); siguiente(); }
+  });
+
+  // ---------- Navegación
+  function mostrar(i) {
+    actual = i;
+    pantallas.forEach(function (p, k) { p.classList.toggle('activa', k === i); });
+    barra.style.width = Math.round((i / PASOS.length) * 100) + '%';
+    contador.textContent = (i + 1) + ' / ' + PASOS.length;
+    fase.textContent = (i < DATOS || PASOS[i].tipo === 'telefono') ? 'Tus datos' : 'Tu cachorro';
+    btnAtras.style.visibility = i === 0 ? 'hidden' : 'visible';
+    btnSig.textContent = i === ultima ? 'Enviar el caso de mi cachorro' : 'Siguiente';
+    error.textContent = '';
+    // Si la tarjeta ha quedado por encima de la pantalla (pasa en móvil), se vuelve a ella
+    var tarjeta = form.closest('.enc-tarjeta') || form, arriba = tarjeta.getBoundingClientRect().top;
+    if (arriba < 0) window.scrollBy({ top: arriba - 16, behavior: 'smooth' });
+    var foco = pantallas[i].querySelector('input.enc__texto, textarea');
+    if (foco && i > 0) { try { foco.focus({ preventScroll: true }); } catch (x) { foco.focus(); } }
+  }
+  function siguiente() {
+    var p = PASOS[actual], v = valor(p), fallo = valido(p, v);
+    if (fallo) { error.textContent = fallo; return; }
+    respuestas[p.id] = v || SIN_RESPUESTA;
+    if (actual < ultima) mostrar(actual + 1);
+    else enviar();
+  }
+  btnSig.addEventListener('click', siguiente);
+  btnAtras.addEventListener('click', function () { if (actual > 0) mostrar(actual - 1); });
+  form.addEventListener('submit', function (e) { e.preventDefault(); siguiente(); });
+
+  // ---------- Nombre y email que dejó en el registro (página 1): ya van puestos y se empieza por la primera pregunta
+  function campoDe(i) { return pantallas[i].querySelector('input.enc__texto, textarea'); }
+  var previos = window.DN_DATOS ? window.DN_DATOS() : {};
+  var inicio = 0;
+  if (previos.nombre) campoDe(0).value = previos.nombre;
+  if (previos.email) campoDe(1).value = previos.email;
+  if (previos.tel) campoDe(ultima).value = previos.tel.replace(/^\+\d+\s/, '');
+  if (previos.nombre && previos.email && /^\S+@\S+\.\S+$/.test(previos.email)) {
+    respuestas.nombre = previos.nombre; respuestas.email = previos.email;
+    inicio = DATOS;
+    var avisoPrevio = document.getElementById('enc-recordado');
+    avisoPrevio.innerHTML = '<span>👋 Hola, <strong>' + esc(previos.nombre.split(/\s+/)[0]) + '</strong>. Ya tenemos tu email (' + esc(previos.email) + ').</span><button type="button">¿No eres tú?</button>';
+    avisoPrevio.hidden = false;
+    avisoPrevio.querySelector('button').addEventListener('click', function () { mostrar(0); });
+  }
+
+  // ---------- Formulario de Systeme oculto (se carga al abrir la página)
+  var marco = null;
+  if (C.SYSTEME_FORMULARIO_URL && !window.DAVID_DEMO && !/^PEGA-AQUI/.test(C.SYSTEME_FORMULARIO_URL)) {
+    marco = document.createElement('iframe');
+    marco.className = 'enc-systeme';
+    marco.setAttribute('aria-hidden', 'true');
+    marco.setAttribute('tabindex', '-1');
+    marco.title = 'Formulario';
+    marco.src = C.SYSTEME_FORMULARIO_URL;
+    document.body.appendChild(marco);
+    // El formulario de Systeme detecta el país de la persona por su conexión: lo usamos para precargar el selector
+    marco.addEventListener('load', function () {
+      var intentos = 0, reloj = setInterval(function () {
+        var cod = null;
+        try { var b = marco.contentWindow.document.querySelector('button[role=combobox][data-country]'); cod = b && b.getAttribute('data-country'); } catch (x) { clearInterval(reloj); return; }
+        if (cod || ++intentos > 40) { clearInterval(reloj); ponerPais(cod); }
+      }, 250);
+    }, { once: true });
+  }
+
+  function esperar(cond, ms) {
+    return new Promise(function (ok, ko) {
+      var t0 = Date.now();
+      (function mirar() {
+        var r = null; try { r = cond(); } catch (x) {}
+        if (r) return ok(r);
+        if (Date.now() - t0 > ms) return ko(new Error('Tiempo agotado'));
+        setTimeout(mirar, 120);
+      })();
+    });
+  }
+  function pausa(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
+  function sinRuta(u) { return String(u || '').split('#')[0].split('?')[0].replace(/\/$/, ''); }
+  function escribir(w, el, texto) {
+    var proto = el.tagName === 'TEXTAREA' ? w.HTMLTextAreaElement.prototype : w.HTMLInputElement.prototype;
+    var poner = Object.getOwnPropertyDescriptor(proto, 'value').set;
+    poner.call(el, '');                                   // se vacía primero para que Systeme detecte siempre el cambio
+    el.dispatchEvent(new w.Event('input', { bubbles: true }));
+    poner.call(el, texto);
+    el.dispatchEvent(new w.Event('input', { bubbles: true }));
+    el.dispatchEvent(new w.Event('change', { bubbles: true }));
+    el.dispatchEvent(new w.Event('blur', { bubbles: true }));
+  }
+  // Systeme pinta el formulario antes de que su código esté listo: hay que esperar a que "escuche"
+  function lista(el) { return !!el && Object.keys(el).some(function (k) { return k.indexOf('__react') === 0; }); }
+
+  function rellenarSysteme(datos) {
+    var w, doc;
+    try { w = marco.contentWindow; doc = w.document; doc.body; }
+    catch (x) { return Promise.reject(new Error('El formulario de Systeme está en otro dominio')); }
+    return esperar(function () { return lista(doc.querySelector('input[name=email]')); }, 20000)
+      .then(function () {
+        var faltan = [];
+        PASOS.forEach(function (p) {
+          var el = p.campo === '__telefono' ? doc.querySelector('input[type=tel]') : doc.querySelector('[name="' + p.campo + '"]');
+          if (!el) { faltan.push(p.campo); return; }
+          escribir(w, el, p.id === 'tel' ? datos.tel : (respuestas[p.id] || SIN_RESPUESTA));
+        });
+        if (faltan.length && window.console) console.warn('[Formulario David] Campos que no están en Systeme:', faltan);
+        return pausa(500);
+      })
+      .then(function () {
+        // El botón «Enviar» de Systeme (se busca por cómo funciona, no por cómo está escrito, y se espera a que esté)
+        function botonEnviar() {
+          var botones = Array.prototype.slice.call(doc.querySelectorAll('button')).filter(function (b) {
+            return b.getAttribute('role') !== 'combobox' && !b.closest('[role=listbox]');
+          });
+          return botones.filter(function (b) { return b.type === 'submit' && b.closest('form'); })[0] || botones.pop();
+        }
+        return esperar(botonEnviar, 5000);
+      })
+      .then(function (boton) {
+        var origen = sinRuta(marco.contentWindow.location.href);
+        boton.click();
+        // Systeme redirige (dentro del marco) a la página 4: la abrimos a pantalla completa
+        return new Promise(function (ok, ko) {
+          var hecho = false;
+          marco.addEventListener('load', function () {
+            if (hecho) return; hecho = true;
+            var url = C.URL_SIGUIENTE; try { url = marco.contentWindow.location.href || url; } catch (x) {}
+            // Si vuelve a cargar el propio formulario, es que no se ha enviado bien
+            if (sinRuta(url) === origen) ko(new Error('Systeme ha recargado el formulario sin enviarlo'));
+            else ok(url);
+          });
+          setTimeout(function () {
+            if (hecho) return;
+            hecho = true;
+            var aviso = null;
+            try { aviso = doc.querySelector('[class*=rror], [role=alert]'); } catch (x) {}
+            // Con error visible de Systeme: se avisa para reintentar. Sin error: se da por enviado (evita respuestas duplicadas)
+            if (aviso && aviso.textContent.trim()) ko(new Error(aviso.textContent.trim()));
+            else ok(C.URL_SIGUIENTE);
+          }, 15000);
+        });
+      });
+  }
+
+  var capaEnviando = document.getElementById('enc-enviando');
+  function enviar() {
+    var datos = { tel: respuestas.tel };
+    // Se guardan nombre, email y teléfono en el navegador de la persona para precargarlos en el calendario (página 5)
+    window.DN_GUARDAR({ nombre: respuestas.nombre, email: respuestas.email, tel: respuestas.tel });
+
+    btnSig.disabled = true;
+    capaEnviando.classList.add('visible');
+    barra.style.width = '100%';
+
+    // En la vista previa no se envía nada a Systeme
+    var proceso = window.DAVID_DEMO ? pausa(1500).then(function () { return 'analizando.html'; }) : rellenarSysteme(datos);
+    proceso.then(function (url) {
+      window.top.location.href = url || C.URL_SIGUIENTE;
+    }).catch(function (e) {
+      if (window.console) console.error('[Formulario David]', e);
+      capaEnviando.classList.remove('visible');
+      btnSig.disabled = false;
+      error.textContent = 'No se han podido enviar tus respuestas. Revisa tus datos e inténtalo de nuevo en unos segundos.';
+      // Se recarga el formulario de Systeme para el siguiente intento
+      if (marco) marco.src = C.SYSTEME_FORMULARIO_URL;
+    });
+  }
+
+  mostrar(inicio);
+})();
+</script>
+<!-- ===== FIN CÓDIGO SYSTEME ===== -->
+
+<nav class="nav-preview" aria-label="Previsualización">
+  <a href="index.html">1 <span>Registro</span></a><a href="video.html">2 <span>Vídeo</span></a><a class="actual" href="formulario.html">3 <span>Formulario</span></a><a href="analizando.html">4 <span>Analizando</span></a><a href="agenda.html">5 <span>Agenda</span></a><a href="confirmacion.html">6 <span>WhatsApp</span></a>
+</nav>
+</body>
+</html>
